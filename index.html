@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WIN.D GAMING - Navigation</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        color: white;
+        text-align: center;
+        background: #000;
+        overflow: hidden;
+      }
+
+      /* Particle background */
+      .particles {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        z-index: -1;
+      }
+
+      .particle {
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        background: #ff007f;
+        border-radius: 50%;
+        box-shadow: 0 0 10px #ff007f, 0 0 20px #ff007f;
+        animation: moveParticle linear infinite;
+        opacity: 0.8;
+      }
+
+      @keyframes moveParticle {
+        0% {
+          transform: translateY(0) translateX(0);
+          opacity: 0.2;
+        }
+        50% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-200px) translateX(80px);
+          opacity: 0;
+        }
+      }
+
+      /* Logo */
+      .header {
+        padding: 10px 0;
+        margin-bottom: 10px;
+        padding-bottom: 0px;
+      }
+
+      .header img {
+        width: 450px;
+        filter: drop-shadow(0 0 18px #e6e3e5ff);
+        /* Thêm viền hồng cho logo */
+      }
+
+      /* Navigation */
+      .nav-container {
+        max-width: 480px;
+        margin: 0 auto; /* chỉ căn giữa, bỏ padding top/bottom lớn */
+        padding: 5px 0;
+      }
+
+      .nav-item {
+        display: block;
+        padding: 15px;
+        margin: 14px 0;
+        background: rgba(0, 0, 0, 0.6);
+        border: 2px solid #ff007f;
+        border-radius: 10px;
+        color: #ff4da6;
+        text-decoration: none;
+        font-size: 20px;
+        font-weight: bold;
+        text-transform: uppercase;
+        box-shadow: 0 0 12px #ff007f, 0 0 25px #ff007f inset;
+        transition: 0.25s;
+      }
+
+      .nav-item:hover {
+        background: #ff007f;
+        color: #000;
+        transform: scale(1.07);
+        box-shadow: 0 0 20px #ff007f, 0 0 30px #ff007f inset;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Particle Background -->
+    <div class="particles">
+      <script>
+        const container = document.currentScript.parentElement;
+        for (let i = 0; i < 40; i++) {
+          const p = document.createElement("div");
+          p.classList.add("particle");
+          p.style.left = Math.random() * 100 + "vw";
+          p.style.top = Math.random() * 100 + "vh";
+
+          const size = Math.random() * 5 + 3;
+          p.style.width = size + "px";
+          p.style.height = size + "px";
+
+          const dur = Math.random() * 6 + 4;
+          p.style.animationDuration = dur + "s";
+          p.style.animationDelay = Math.random() * 5 + "s";
+
+          container.appendChild(p);
+        }
+      </script>
+    </div>
+
+    <!-- Logo WIN.D GAMING -->
+    <div class="header">
+      <img src="https://raw.githubusercontent.com/hxann/logo/main/logo.png" alt="WIN.D GAMING Logo" />
+    </div>
+
+    <!-- 10 menu items -->
+    <div class="nav-container">
+      <a
+        class="nav-item"
+        href="https://phimbro.com/browse?genre=tre-em"
+        target="_blank"
+        >Phim hoạt hình</a
+      >
+      <a
+        class="nav-item"
+        href="https://phimbro.com/browse?genre=hanh-dong"
+        target="_blank"
+        >Phim hành động</a
+      >
+      <a
+        class="nav-item"
+        href="https://phimbro.com/browse?genre=hai"
+        target="_blank"
+        >Phim hài</a
+      >
+      <a
+        class="nav-item"
+        href="https://phimbro.com/browse?genre=lang-man"
+        target="_blank"
+        >Phim lãng mạn</a
+      >
+      <a
+        class="nav-item"
+        href="https://phimbro.com/browse?genre=kinh-di"
+        target="_blank"
+        >Phim kinh dị</a
+      >
+      <a class="nav-item" href="#">Mục 6</a>
+      <a class="nav-item" href="#">Mục 7</a>
+      <a class="nav-item" href="#">Mục 8</a>
+    </div>
+  </body>
+</html>
